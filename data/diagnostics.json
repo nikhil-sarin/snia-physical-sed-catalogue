@@ -1,0 +1,68 @@
+[
+ {
+  "group": "Extra host-galaxy diagnostics",
+  "title": "2D binned-median host mass vs. colour map (physical & SED properties)",
+  "caption": "Median ejecta mass, 56Ni mass, mixing fraction, peak UV (<3500 A) fraction, intrinsic SED colour, and SALT3 x1 across the global host stellar mass vs. rest-frame (g-z) plane (hexbin medians, >=5 SNe/bin). Explosion and SED properties transition primarily horizontally with host colour around (g-z)_rest ~ 1.1-1.2.",
+  "src": "assets/diagnostics/host_mass_colour_binned.png"
+ },
+ {
+  "group": "Extra host-galaxy diagnostics",
+  "title": "2D binned-median Hubble residuals across host mass vs. colour",
+  "caption": "Median SALT3 Hubble residual (left), median physical Hubble residual (centre), and their difference (right) across the host mass vs. colour plane (727 standardisation events, median-centred). Unlike the explosion parameters, Hubble residuals split primarily vertically across log10(M*/Msun) = 10, with the physical model reducing the step across the split.",
+  "src": "assets/diagnostics/host_mass_colour_hr_binned.png"
+ },
+ {
+  "group": "Extra host-galaxy diagnostics",
+  "title": "Unbinned scatter: physical properties vs. host mass and colour",
+  "caption": "Host-blind per-event posterior medians for M_ej, M_Ni, f_Ni, f_mix, A_V, and diffusion timescale across all 837 ZTF SNe with global host properties.",
+  "src": "assets/diagnostics/host_mass_colour_physics.png"
+ },
+ {
+  "group": "Extra host-galaxy diagnostics",
+  "title": "Unbinned scatter: learned SED fractions, SALT3 x1, and Hubble residuals",
+  "caption": "Peak intrinsic SED wavelength fractions (<3500 A, 3500-5000 A, 5000-9000 A) and intrinsic colour compared with SALT3 x1 and physical Hubble residuals across the host mass-colour plane.",
+  "src": "assets/diagnostics/host_mass_colour_sed.png"
+ },
+ {
+  "group": "Manuscript figures",
+  "title": "Figure 1: StaNdaRT radiative-transfer benchmarks",
+  "caption": "Comparison of snmix against multi-code radiative-transfer bolometric light curves for toy01, toy06, DDC10, and DDC25.",
+  "src": "assets/diagnostics/fig_standart.png"
+ },
+ {
+  "group": "Manuscript figures",
+  "title": "Figure 2: ZTF 56Ni vs. ejecta mass coloured by host mass",
+  "caption": "Per-event posterior medians for 837 ZTF SNe Ia in the M_Ni-M_ej plane coloured by global host stellar mass.",
+  "src": "assets/diagnostics/fig_population.png"
+ },
+ {
+  "group": "Manuscript figures",
+  "title": "Figure 3: Deconvolved ZTF physical population vs. CSP",
+  "caption": "Deconvolved ZTF distributions of M_ej, M_Ni, joint M_Ni-M_ej contours, and mass fractions f_Ni and f_mix compared with CSP.",
+  "src": "assets/diagnostics/fig_population_dist.png"
+ },
+ {
+  "group": "Manuscript figures",
+  "title": "Figure 4: Ejecta mass vs. SALT3 x1 by host mass",
+  "caption": "Both host-mass populations trace the same M_ej-x1 sequence; the naive -0.20 Msun offset vanishes to +0.04 Msun at fixed x1.",
+  "src": "assets/diagnostics/fig_mej_x1.png"
+ },
+ {
+  "group": "Manuscript figures",
+  "title": "Figure 5: SALT3 parameters in physical coordinates",
+  "caption": "Diffusion timescale vs. x1, host A_V vs. c, and intrinsic 3500-5000 A peak light fraction vs. c.",
+  "src": "assets/diagnostics/fig_salt_translation.png"
+ },
+ {
+  "group": "Manuscript figures",
+  "title": "Figure 6: Host step vs. split location",
+  "caption": "Physical standardisation yields a systematically smaller host-mass step than SALT3 at every host-mass split.",
+  "src": "assets/diagnostics/fig_step_split.png"
+ },
+ {
+  "group": "Manuscript figures",
+  "title": "Figure 7: Learned intrinsic SED across 845 ZTF supernovae",
+  "caption": "Median learned SED vs. Hsiao (left), log-ratio vs. Hsiao and BayeSN W22 (centre), and peak bolometric light fractions in four wavelength bins (right).",
+  "src": "assets/diagnostics/fig_sed.png"
+ }
+]

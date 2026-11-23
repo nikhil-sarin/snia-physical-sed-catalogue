@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>SN Ia catalogue · Physical population model with learned SED</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">SN Ia <span>CATALOGUE</span></a>
+  <div>Physical population inference with learned, energy-normalised spectral evolution</div>
+  <span class="preview">PRIVATE PREVIEW</span>
+</header>
+<div class="layout">
+  <aside>
+    <div class="aside-title">Explore the sample <span id="count">—</span></div>
+    <label for="search">Find a supernova</label>
+    <input id="search" type="search" placeholder="e.g. ZTF18aaqcozd or SN2005el">
+    <label for="survey">Survey</label>
+    <select id="survey">
+      <option value="">All surveys</option>
+      <option value="ZTF">ZTF DR2</option>
+      <option value="CSP">CSP DR3</option>
+    </select>
+    <label for="host">Host stellar mass</label>
+    <select id="host">
+      <option value="">All hosts</option>
+      <option value="low">Low-mass (log M* &le; 10)</option>
+      <option value="high">High-mass (log M* &gt; 10)</option>
+    </select>
+    <label class="check"><input id="hasvel" type="checkbox"> Measured Si II velocity</label>
+    <label class="check"><input id="stdonly" type="checkbox"> Standardisation sample (727)</label>
+    <div id="objects" aria-label="Catalogue supernovae"></div>
+    <div class="side-links">
+      <a href="#diagnostics">Extra diagnostic &amp; paper plots &rarr;</a>
+      <a href="about.html">Model, quantities &amp; downloads &nearr;</a>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="status" role="status">Loading catalogue&hellip;</div>
+
+    <section id="welcome">
+      <p class="eyebrow">924 NORMAL TYPE IA SUPERNOVAE &middot; CSP DR3 &amp; ZTF DR2</p>
+      <h1>One physical engine.<br>Learned spectral evolution.</h1>
+      <p class="lead">Explore the fitted broadband light curves, bolometric luminosities, learned peak SEDs, and inferred explosion parameters for every supernova in our CSP DR3 training sample and ZTF DR2 population sample.</p>
+      <div id="census" class="cards"></div>
+
+      <h2>Extra plots &amp; diagnostics</h2>
+      <div class="examples" style="margin-bottom:24px">
+        <a href="#diagnostics">Host mass vs. colour maps &amp; paper figures <span>&rarr;</span><small>2D host-plane scatter, binned hexbin maps, Hubble residuals, and all manuscript figures</small></a>
+        <a href="about.html">Model details &amp; downloadable CSVs <span>&nearr;</span><small>Physical parameter summaries for all ZTF DR2 and CSP DR3 events</small></a>
+      </div>
+
+      <h2>Start with an object</h2>
+      <div id="examples" class="examples"></div>
+
+      <div class="note">Per-event light-curve bands show central 90% posterior predictive intervals from the exact forward model evaluated on thinned HMC draws (without added measurement noise). Parameter intervals report medians and central 68% credible intervals.</div>
+    </section>
+
+    <section id="diagnostics" hidden>
+      <p class="eyebrow">EXPLORATORY &amp; MANUSCRIPT FIGURES</p>
+      <h1>Extra plots &amp; population diagnostics</h1>
+      <p class="lead">Additional host-galaxy diagnostic maps alongside the main manuscript figures. Every plot can be opened or downloaded at full resolution.</p>
+      <div id="diag-gallery"></div>
+    </section>
+
+    <section id="event" hidden>
+      <div class="event-top">
+        <div>
+          <p class="eyebrow" id="event-eyebrow">INDIVIDUAL SUPERNOVA</p>
+          <h1 id="event-name"></h1>
+          <p id="event-meta"></p>
+        </div>
+        <div class="paging">
+          <button id="previous" aria-label="Previous supernova">&larr;</button>
+          <button id="next" aria-label="Next supernova">&rarr;</button>
+        </div>
+      </div>
+      <div id="event-cards" class="cards"></div>
+      <nav class="tabs" aria-label="Event results">
+        <button data-tab="lightcurves" aria-selected="true">Light curves</button>
+        <button data-tab="bolometric" aria-selected="false">Bolometric &amp; SED</button>
+        <button data-tab="parameters" aria-selected="false">Parameters &amp; host</button>
+      </nav>
+      <div id="panel"></div>
+    </section>
+
+    <footer>Private working preview &middot; Sarin, Grayling &amp; Kelsey &middot; Summary products only &middot; No posterior chains distributed</footer>
+  </main>
+</div>
+</body>
+</html>

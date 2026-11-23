@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>About the SN Ia catalogue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">SN Ia <span>CATALOGUE</span></a>
+  <div>Physical population inference with learned, energy-normalised spectral evolution</div>
+  <span class="preview">PRIVATE PREVIEW</span>
+</header>
+<main class="about">
+  <p class="eyebrow">READING THE RESULTS</p>
+  <h1>Model, quantities &amp; downloads</h1>
+  <p>This working catalogue accompanies <em>A physical population model for Type Ia supernovae with learned spectral evolution</em> (Sarin, Grayling &amp; Kelsey). It presents fitted multi-band light curves, bolometric luminosities, learned peak SEDs, and per-event physical summaries for the 79 spectroscopically normal CSP DR3 supernovae (<em>s<sub>BV</sub></em> &ge; 0.8) and 845 normal ZTF DR2 supernovae (<em>z</em> &lt; 0.06).</p>
+
+  <h2>Generative model</h2>
+  <ul>
+    <li><strong>Bolometric physics (<code>snmix</code>):</strong> 100-shell coupled radiation-diffusion model with a broken power-law density profile, smooth sigmoid <sup>56</sup>Ni mixing, angle-averaged gamma-ray deposition (&kappa;<sub>&gamma;</sub> = 0.03 cm<sup>2</sup> g<sup>&minus;1</sup>), and a time-transitioning grey optical opacity (0.1 &rarr; 0.03 cm<sup>2</sup> g<sup>&minus;1</sup> around 22 d).</li>
+    <li><strong>Learned, energy-normalised SED:</strong> Tensor-product cubic B-spline mean deviation and three spectral variation modes anchored to the Hsiao (2007) template, plus 30 zero-centred residual perturbation modes, normalised to unit integral over 100&ndash;300,000 &Aring; at every rest-frame phase.</li>
+    <li><strong>Host extinction &amp; velocity:</strong> Cardelli et al. (1989) dust law with a shared <em>R<sub>V</sub></em> (&simeq; 1.85) and exponential <em>A<sub>V</sub></em> prior; near-maximum Si II &lambda;6355 velocities constrain bulk ejecta speed where available (50 CSP, 384 ZTF), with an 11,100 km s<sup>&minus;1</sup> (&plusmn;18%) population prior otherwise.</li>
+    <li><strong>Distances:</strong> Individual event distances are sampled freely around their CMB-frame redshift distances at reference <em>H</em><sub>0</sub> = 70 km s<sup>&minus;1</sup> Mpc<sup>&minus;1</sup> (peculiar-velocity dispersion 250 km s<sup>&minus;1</sup>); absolute <sup>56</sup>Ni masses therefore scale as (<em>H</em><sub>0</sub> / 70)<sup>&minus;2</sup>.</li>
+  </ul>
+
+  <h2>Reading the plots and tables</h2>
+  <p>Light-curve plots show observed photometry (in apparent magnitudes, with faint/negative-flux points omitted only from the magnitude axis and retained in the flux-residual panel) overlaid with central 90% (light shading) and 68% (darker shading) posterior predictive bands from the exact forward model evaluated on thinned HMC draws. Normalised flux residuals show (<em>f</em><sub>obs</sub> &minus; <em>f</em><sub>model,50</sub>) / &sigma;<sub>obs</sub> with 90% model interval bars. Bolometric panels show the inferred intrinsic <em>L</em><sub>bol</sub>(<em>t</em>) (68% and 90% bands) alongside each event's learned peak SED compared against the Hsiao (2007) template (both normalised over 0.33&ndash;1.8 &mu;m for display).</p>
+
+  <h2>Downloads</h2>
+  <ul>
+    <li><a href="data/ztf_catalogue_summary.csv" download>ZTF DR2 per-event physical &amp; host summary (CSV, 845 events)</a></li>
+    <li><a href="data/csp_catalogue_summary.csv" download>CSP DR3 per-event physical summary (CSV, 79 events)</a></li>
+    <li><a href="data/catalogue.json" download>Compact catalogue index (JSON)</a></li>
+  </ul>
+  <p>Raw posterior chains are not distributed in this preview bundle. Citation and licensing details will be finalised before public release.</p>
+  <p><a href="index.html">&larr; Return to catalogue</a></p>
+</main>
+</body>
+</html>
