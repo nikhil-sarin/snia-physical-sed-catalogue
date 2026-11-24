@@ -49,14 +49,14 @@
  },
  {
   "group": "Manuscript figures",
-  "title": "Figure 5: SALT3 parameters in physical coordinates",
-  "caption": "Diffusion timescale vs. x1, host A_V vs. c, and intrinsic 3500-5000 A peak light fraction vs. c.",
+  "title": "Figure 5: SALT3 parameters in physical terms",
+  "caption": "Diffusion timescale vs. x1, host A_V vs. c, and peak rest-frame intrinsic (B-V)_0 colour vs. c (redshift-blind posterior medians).",
   "src": "assets/diagnostics/fig_salt_translation.png"
  },
  {
   "group": "Manuscript figures",
   "title": "Figure 6: Host step vs. split location",
-  "caption": "Physical standardisation yields a systematically smaller host-mass step than SALT3 at every host-mass split.",
+  "caption": "SALT3 compared against our 3-parameter physical standardisation (M_ej, A_V, (B-V)_0) and lowest-scatter 4-parameter standardisation (t_d, A_V, (B-V)_0, (r-i)_0).",
   "src": "assets/diagnostics/fig_step_split.png"
  },
  {
