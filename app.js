@@ -161,7 +161,7 @@ Promise.all([
   const nStd=catalogue.filter(e=>e.in_std).length;
   $('census').innerHTML=
     card(nZtf,'ZTF DR2 normal SNe Ia (z < 0.06)')+
-    card(nCsp,'CSP DR3 normal SNe Ia (training & anchor sample)','teal')+
+    card(nCsp,'CSP DR3 normal SNe Ia (SED training & calibration sample)','teal')+
     card(nStd,'Cosmological standardisation sample (paired with SALT3)','amber');
   const picks=[
     catalogue.find(e=>e.survey==='CSP'&&e.observations>=40),

@@ -1,6 +1,6 @@
 # SN Ia physical population catalogue website
 
-Private working preview accompanying *A physical population model for Type Ia supernovae with learned spectral evolution* (Sarin, Grayling & Kelsey).
+Private working preview accompanying *A physical population model for Type Ia supernovae: implications for standardisation* (Sarin, Grayling & Kelsey).
 
 ## Local preview
 
@@ -14,4 +14,4 @@ Then open http://127.0.0.1:8765/ . Serve only this directory, never the parent r
 
 ## Contents
 
-Static HTML, CSS, and JavaScript; compact per-event JSON summaries; downloadable CSP and ZTF summary CSVs; fitted multi-band light curves, bolometric + learned-SED plots, extra host-galaxy diagnostic figures, and manuscript figures. Raw posterior chains are not included.
+Static HTML, CSS, and JavaScript; compact per-event JSON summaries; downloadable CSP and ZTF summary CSVs; fitted multi-band light curves, bolometric + learned-SED plots, and extra host-galaxy diagnostic figures. Raw posterior chains are not included.
