@@ -1,6 +1,8 @@
 # SN Ia physical population catalogue website
 
-Private working preview accompanying *A physical population model for Type Ia supernovae: implications for standardisation* (Sarin, Grayling & Kelsey).
+Companion catalogue accompanying *A physical population model for Type Ia supernovae: implications for standardisation* (Sarin, Grayling & Kelsey, 2026).
+
+Live site: https://nikhil-sarin.github.io/snia-physical-sed-catalogue/
 
 ## Local preview
 
