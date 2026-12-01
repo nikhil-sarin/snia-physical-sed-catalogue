@@ -12,7 +12,7 @@ Run from this directory:
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8765/ . Serve only this directory, never the parent research repository. The pages load one supernova at a time and use no third-party scripts or external services.
+Then open http://127.0.0.1:8765/ . Serve only this directory, never the parent research repository. The pages load one supernova at a time and use cookieless Cloudflare Web Analytics for aggregate page-view counts.
 
 ## Contents
 
