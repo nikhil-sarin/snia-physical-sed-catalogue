@@ -68,26 +68,27 @@ function renderPanel(){
   }
   if(tab==='parameters'){
     const p=d.params||{};
+    const fmtInt=(val,lo,hi,dig)=>val==null?null:(lo!=null&&hi!=null?`${num(val,dig)} <small>[${num(lo,dig)}, ${num(hi,dig)}]</small>`:num(val,dig));
     const rows=[
       ['Survey',d.survey],
       ['Redshift, z',num(d.redshift,4)],
       ['Photometric observations',`${d.observations} (${d.bands.join(', ')})`],
-      ['Ejecta mass, M_ej (M☉)', p.mej_lo16!=null?`${num(p.mej,2)} <small>[${num(p.mej_lo16,2)}, ${num(p.mej_hi84,2)}]</small>`:num(p.mej,2)],
-      ['56Ni mass, M_Ni (M☉)', p.mni_lo16!=null?`${num(p.mni,3)} <small>[${num(p.mni_lo16,3)}, ${num(p.mni_hi84,3)}]</small>`:num(p.mni,3)],
-      ['56Ni mass fraction, f_Ni = M_Ni / M_ej', num(p.f_ni,3)],
-      ['56Ni mixing fraction, f_mix', num(p.f_mix,3)],
-      ['Host extinction, A_V (mag)', p.av_lo16!=null?`${num(p.av,3)} <small>[${num(p.av_lo16,3)}, ${num(p.av_hi84,3)}]</small>`:num(p.av,3)],
-      ['Peak bolometric luminosity, L_bol,peak (10⁴³ erg s⁻¹)', num(p.lbol_peak,2)],
-      ['Si II velocity measured?', d.has_si_speed?(p.v_si!=null?`Yes (${Math.round(p.v_si)} km s⁻¹)`:'Yes'):'No (population prior)'],
-      ['Global host stellar mass, log10(M*/M☉)', num(d.log_host_mass,2)],
-      ['Global host rest-frame (g − z) (mag)', num(d.host_gz,3)],
-      ['SALT3 stretch, x1', num(p.x1,2)],
-      ['SALT3 colour, c', signed(p.c,3)],
-      ['Physical Hubble residual (mag)', signed(p.hr_phys,3)],
-      ['SALT3 Hubble residual (mag)', signed(p.hr_salt,3)],
-      ['χ² / observation (median model)', num(p.chi2_per_obs,2)],
-    ];
-    $('panel').innerHTML=`<p class="muted">Per-event posterior medians (with central 68% intervals in brackets where exported). Dashes denote quantities not applicable or unavailable for this event.</p>
+      ['CSP colour-stretch, s_BV', p.s_bv!=null?num(p.s_bv,3):null],
+      ['Ejecta mass, M_ej (M☉)', fmtInt(p.mej,p.mej_lo16,p.mej_hi84,2)],
+      ['56Ni mass, M_Ni (M☉)', fmtInt(p.mni,p.mni_lo16,p.mni_hi84,3)],
+      ['56Ni mass fraction, f_Ni = M_Ni / M_ej', fmtInt(p.f_ni,p.f_ni_lo16,p.f_ni_hi84,3)],
+      ['56Ni mixing fraction, f_mix', fmtInt(p.f_mix,p.f_mix_lo16,p.f_mix_hi84,3)],
+      ['Host extinction, A_V (mag)', fmtInt(p.av,p.av_lo16,p.av_hi84,3)],
+      ['Peak bolometric luminosity, L_bol,peak (10⁴³ erg s⁻¹)', fmtInt(p.lbol_peak,p.lbol_peak_lo16,p.lbol_peak_hi84,2)],
+      ['Si II λ6355 velocity', d.has_si_speed?(p.v_si!=null?`${Math.round(p.v_si).toLocaleString()} km s⁻¹ (measured)`:'Measured'):'Population prior (11,100 km s⁻¹)'],
+      ['Global host stellar mass, log10(M*/M☉)', d.log_host_mass!=null?num(d.log_host_mass,2):null],
+      ['Global host rest-frame (g − z) (mag)', d.host_gz!=null?num(d.host_gz,3):null],
+      ['SALT3 stretch, x1', p.x1!=null?num(p.x1,2):null],
+      ['SALT3 colour, c', p.c!=null?signed(p.c,3):null],
+      ['Physical Hubble residual (mag)', p.hr_phys!=null?signed(p.hr_phys,3):null],
+      ['SALT3 Hubble residual (mag)', p.hr_salt!=null?signed(p.hr_salt,3):null],
+    ].filter(([,v])=>v!==null&&v!==undefined);
+    $('panel').innerHTML=`<p class="muted">Per-event posterior medians with central 68% credible intervals in brackets. Survey- and subsample-specific quantities are displayed where available.</p>
       <div class="table-scroll"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>
       ${rows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
       </tbody></table></div>
