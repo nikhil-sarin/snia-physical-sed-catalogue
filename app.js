@@ -57,7 +57,7 @@ function renderPanel(){
   if(tab==='lightcurves'){
     $('panel').innerHTML=d.plots.lightcurve
       ? plotFig(d.plots.lightcurve,`${d.name} fitted light curve`,
-          `Observed broadband photometry (${d.bands.join(', ')}) overlaid with central 68% and 90% posterior predictive bands from the forward model (top) and normalised flux residuals (f_obs − f_model,50)/σ_obs with 90% model interval bars (bottom).`)
+          `Observed broadband photometry (${d.bands.join(', ')}, offset vertically by band) overlaid with central 68% and 90% posterior predictive bands from the forward model (top) and magnitude residuals m_obs − m_model,50 with photometric 1σ error bars and a shaded ±0.1 mag band (bottom).`)
       : '<p class="muted">Light-curve plot not available for this event.</p>';
   }
   if(tab==='bolometric'){
